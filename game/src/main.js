@@ -56,7 +56,7 @@ function afterPlayerAction() {
 
 function clickTile(x, y) {
   const unit = activeUnit(G);
-  if (!unit || unit.side !== 'hero' || G.phase !== 'play') return;
+  if (!unit || unit.dead || unit.side !== 'hero' || G.phase !== 'play') return;
   G.cursor = { x, y };
   const ability = currentAbility();
   const target = unitAt(G, x, y);
