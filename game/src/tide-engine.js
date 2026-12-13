@@ -300,6 +300,8 @@ export function beginActivation(G) {
     logLine(G, 'Poison bites ' + unit.name + ' for ' + unit.poison + '.');
   }
   checkMapEnd(G);
+  // Poison can kill at activation start: a dead unit never takes its turn.
+  if (unit.dead && G.phase === 'play') endActivation(G);
 }
 
 export function endActivation(G) {
